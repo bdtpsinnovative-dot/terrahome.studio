@@ -69,7 +69,7 @@ export default function Footer() {
         </div>
 
         {/* Main Footer Content overlaid on top */}
-        <div className="relative z-10 pt-6 pb-16 sm:pb-20 px-6 md:px-12 xl:px-16 w-full">
+        <div className="relative z-10 pt-6 pb-32 sm:pb-36 md:pb-40 px-6 md:px-12 xl:px-16 w-full">
           <div className="max-w-[1380px] mx-auto">
 
             {/* Main Layout: Flex for better fluid wrapping on smaller screens */}
@@ -91,7 +91,7 @@ export default function Footer() {
                 <div className="relative w-full max-w-[560px]">
 
                   {/* Contact Content */}
-                  <div className="relative z-10 flex flex-col sm:flex-row items-start justify-between sm:justify-start gap-8 lg:gap-12">
+                  <div className="relative z-10 flex flex-col sm:flex-row items-start justify-start gap-8 lg:gap-14">
                     <div className="flex items-start gap-3.5 max-w-[340px]">
                       <div className="w-8 h-8 rounded-full bg-[#EAE3D9]/60 flex items-center justify-center text-[#7A695C] shrink-0 mt-0.5 shadow-inner border border-white/60">
                         <MapPin />
