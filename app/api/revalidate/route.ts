@@ -100,7 +100,7 @@ export async function POST(request: NextRequest) {
   }
 
   // 2. Targeted Route Invalidation
-  if (scope === 'discounts' || scope === 'promotions' || scope === 'all') {
+  if (scope === 'products' || scope === 'discounts' || scope === 'promotions' || scope === 'all') {
     expirePath('/prop');
     expirePath('/cart');
     expirePath('/prop/[groupId]/[sku]', 'page');
