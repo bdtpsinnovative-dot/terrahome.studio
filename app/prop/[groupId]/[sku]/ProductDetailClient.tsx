@@ -304,23 +304,31 @@ export default function ProductDetailClient({
 
   const branchHasDiscount = Boolean(selectedBranchStock?.discount_value && Number(selectedBranchStock.discount_value) > 0)
 
-  const isSelectedBranchSpecial = branchHasDiscount
-    ? Boolean(selectedBranchStock?.is_branch_special)
+  const isSelectedBranchSpecial = selectedBranchId
+    ? (branchHasDiscount ? Boolean(selectedBranchStock?.is_branch_special) : false)
     : Boolean(activeProduct?.is_branch_special)
 
-  const specialBranchName = branchHasDiscount
-    ? selectedBranchStock?.branches?.branch_name
+  const specialBranchName = selectedBranchId
+    ? (branchHasDiscount ? selectedBranchStock?.branches?.branch_name : null)
     : activeProduct?.special_branch_name
 
-  // ส่วนลดและราคาที่จะแสดง (ถ้าเลือกสาขาที่มีโปรเฉพาะ ให้แสดงโปรสาขานั้นเป็นอันดับแรก หากสาขาที่เลือกไม่มีโปรโมชั่น ให้แสดงโปรโมชั่นที่ดีที่สุดของสินค้าเสมอเพื่อไม่ให้เสียโอกาสการขาย)
+  // ส่วนลดและราคาที่จะแสดง:
+  // - หากเลือกสาขาอยู่ ให้แสดงส่วนลด/ราคาของสาขานั้นเท่านั้น (ถ้าสาขานั้นไม่มีโปรเฉพาะและไม่มี Global Discount ให้แสดงราคาปกติ)
+  // - หากไม่ได้เลือกสาขา (All stores) ให้แสดงโปรโมชั่นที่ดีที่สุดของสินค้า
   let displayDiscountValue: number | null = null
   let displayDiscountType: string | null = null
   let displayDiscountedPrice: number | null = null
 
-  if (branchHasDiscount && selectedBranchStock) {
-    displayDiscountValue = Number(selectedBranchStock.discount_value)
-    displayDiscountType = selectedBranchStock.discount_type
-    displayDiscountedPrice = Number(selectedBranchStock.discounted_price)
+  if (selectedBranchId) {
+    if (branchHasDiscount && selectedBranchStock) {
+      displayDiscountValue = Number(selectedBranchStock.discount_value)
+      displayDiscountType = selectedBranchStock.discount_type
+      displayDiscountedPrice = Number(selectedBranchStock.discounted_price)
+    } else if (!selectedBranchStock && !activeProduct?.is_branch_special && activeProduct?.discount_value && activeProduct.discount_value > 0) {
+      displayDiscountValue = Number(activeProduct.discount_value)
+      displayDiscountType = activeProduct.discount_type
+      displayDiscountedPrice = getDiscountedPrice(activeProduct)
+    }
   } else if (activeProduct?.discount_value && activeProduct.discount_value > 0) {
     displayDiscountValue = Number(activeProduct.discount_value)
     displayDiscountType = activeProduct.discount_type

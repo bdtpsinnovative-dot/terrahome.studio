@@ -492,15 +492,6 @@ export function getOrderedCollectionsForBranch(raw: RawCatalogData, branchId?: s
         const productGlobal = raw.discountByProductId.get(Number(product.id)) ?? raw.globalDiscount ?? null
         if (productGlobal) {
           applicableDiscount = productGlobal
-        } else {
-          // 🌟 หากสาขาที่เลือกไม่มีส่วนลดเฉพาะ (หรือไม่มีสต็อกที่สาขานี้) แต่มีสาขาอื่นจัดโปรโมชั่นพิเศษ
-          // ดึงส่วนลดของสาขาที่มีโปรมาแสดงพร้อมชื่อสาขาเสมอ เพื่อไม่ให้เสียโอกาสการขาย
-          const otherBranchSpecial = raw.bestBranchDiscountByProductId?.get(Number(product.id))
-          if (otherBranchSpecial) {
-            applicableDiscount = otherBranchSpecial.discount
-            isBranchSpecial = true
-            specialBranchName = otherBranchSpecial.branchName
-          }
         }
       }
     } else {
